@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>El impostor</title>
-<meta name="claude:search" content="Juego de fiesta en español para 3 a 16 personas con un solo móvil. Todos ven la misma palabra secreta menos el impostor, que debe disimular; luego se debate, se vota y se suman puntos. Fondo amarillo con caras dibujadas y un antifaz. También conocido como juego de la palabra secreta o Undercover.">
+<meta name="claude:search" content="Juego de fiesta en español para 3 a 16 personas con un solo móvil. Todos ven la misma palabra secreta menos el impostor, que solo recibe una pista lejana; hay memes, actualidad, día a día, fiesta y sexo para adultos; luego se debate, se vota y se suman puntos. Fondo amarillo con caras dibujadas y un antifaz. También conocido como juego de la palabra secreta o Undercover.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;600;700&display=swap">
 <style>
@@ -49,16 +49,15 @@ textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:1
 <main id="app"></main>
 <script>
 {
+// Cada entrada es palabra:pista. La pista solo la ve el impostor y debe ser lejana.
 const PACKS={
-'Comida':'Paella,Tortilla de patatas,Pizza,Sushi,Croquetas,Churros,Hamburguesa,Gazpacho,Helado,Jamón,Tacos,Lentejas,Queso,Sandía,Chocolate,Huevo frito,Macarrones,Turrón,Palomitas,Aguacate',
-'Lugares':'Playa,Aeropuerto,Hospital,Biblioteca,Gimnasio,Cine,Supermercado,Cárcel,Iglesia,Discoteca,Colegio,Peluquería,Casino,Museo,Camping,Ascensor,Gasolinera,Estadio,Zoo,Crucero',
-'Animales':'Perro,Pingüino,Jirafa,Tiburón,Gallina,Elefante,Murciélago,Pulpo,Caracol,León,Canguro,Mosquito,Delfín,Serpiente,Caballo,Oso panda,Loro,Rana,Camello,Erizo',
-'Objetos':'Paraguas,Móvil,Tijeras,Espejo,Nevera,Almohada,Reloj,Mochila,Guitarra,Escalera,Cepillo de dientes,Gafas,Llave,Bombilla,Maleta,Mando a distancia,Vela,Sartén,Lavadora,Papel higiénico',
-'Oficios':'Bombero,Dentista,Camarero,Piloto,Profesor,Peluquero,Policía,Astronauta,Payaso,Cocinero,Juez,Fontanero,Pescador,Futbolista,Mago,Taxista,Veterinario,Actor,Cartero,Socorrista',
-'Cine y series':'Titanic,Shrek,Harry Potter,Star Wars,La casa de papel,Los Simpson,El Rey León,Spider-Man,Friends,Toy Story,Avatar,Parque Jurásico,Frozen,Batman,Juego de Tronos,Buscando a Nemo,Matrix,Aquí no hay quien viva,Stranger Things,Barbie',
-'Fiesta y planes':'Karaoke,Boda,Nochevieja,Barbacoa,Resaca,Primera cita,Cumpleaños,Festival,Carnaval,Bingo,Botellón,Amigo invisible,Escape room,Despedida de soltero,Feria,Chiringuito,Siesta,Mudanza,Viaje en coche,Fuegos artificiales'};
+'Memes e internet':'Six seven:Mano|Farmear aura:Cosecha|El mono Punch:Mudanza|Dictator Mbappé:Uniforme|Haaland:Remo|Brainrot:Fruta|Skibidi:Baño|NPC:Pasillo|Ratio:Matemáticas|Sigma:Lobo|Rickroll:Trampa|Doge:Moneda|Tralalero Tralala:Zapatillas|Ibai:Campana|La Velada del Año:Guante|Hater:Sombra|Funar:Hoguera|Clickbait:Anzuelo|Shitposting:Basura|Deepfake:Careta|Streamer:Silla|Unboxing:Navidad|Trol:Puente|Hacerse viral:Gripe|Grupo de Telegram:Sótano|Sticker de WhatsApp:Nevera|Copypasta:Loro|Cuenta fake:Bigote',
+'Actualidad':'Mundial 2026:Verano|Marc Cucurella:Champú|La bola negra:Lorca|Precio de la vivienda:Sueño|Okupas:Cerradura|ChatGPT:Oráculo|Elecciones generales:Domingo|Debate electoral:Atril|Pensiones:Paciencia|Invertir en oro:Diente|Bitcoin:Montaña rusa|Ozempic:Cinturón|Bizum:Prisa|Piso turístico:Maleta|Apagón:Radio|Huelga:Silencio|Coche eléctrico:Enchufe|Patinete eléctrico:Acera|Inflación:Globo|Aranceles:Frontera|Fake news:Teléfono|Robotaxi:Fantasma|Cambio climático:Abanico|Temu:Océano|Entradas con reventa:Cola|Eurovisión:Vecinos|Semana de cuatro días:Puente|Hackeo:Ventana',
+'Día a día':'Dejar en visto:Pared|Audio de siete minutos:Podcast|Compañero de piso:Estantería|Tupper de tu madre:Herencia|Reunión que podía ser un correo:Reloj|Cita previa:Laberinto|Lunes:Gravedad|Glovo:Mochila|Mercadona:Uniforme|Gimnasio en enero:Promesa|Vecino ruidoso:Tambor|Quedarse sin batería:Desierto|Contraseña olvidada:Memoria|Grupo de la familia:Campanario|Siesta de tres horas:Coma|Perder el último metro:Cenicienta|Ir al IKEA:Pareja|Café de máquina:Castigo|Letra pequeña:Lupa|Hacer la declaración:Primavera|Wifi del vecino:Pesca|Cuenta a medias:Calculadora|Fingir que trabajas:Teatro|Ascensor con desconocidos:Clima|Multa de aparcamiento:Parabrisas|Cinco minutos más:Mentira|Calcetín desparejado:Viudo|Robo de táper en la oficina:Detective',
+'Jóvenes y fiesta':'Botellón:Hielo|Resaca:Persiana|Before:Prólogo|After:Gafas de sol|Ghosting:Niebla|Red flag:Toro|Crush:Choque|Situationship:Limbo|Vapear:Dragón|Perreo:Suelo|Portero de discoteca:Zapatos|Erasmus:Avión|Casi algo:Empate|Stalkear:Prismáticos|Escribir al ex:Madrugada|Match en Tinder:Cerilla|Copa de garrafón:Gasolina|Selectividad:Junio|Carnet de conducir:Paciencia|Bad Bunny:Conejo|Tardeo:Merienda|Viaje de fin de curso:Autobús|Kebab a las seis:Rescate|Baño de la discoteca:Confesionario|Finde en Ibiza:Tarjeta|Hacer la cobra:Reflejos|Tatuaje del que te arrepientes:Permanente|Amigo que nunca paga:Cartera|Yo nunca:Dedo|Festival con barro:Botas',
+'Sexo +18':'Condón:Globo|Satisfyer:Aspiradora|Sesenta y nueve:Espejo|Trío:Mesa|Orgasmo fingido:Óscar|Follamigos:Contrato|Polvo de una noche:Taxi|Misionero:Viaje|A cuatro patas:Alfombra|Kamasutra:Yoga|OnlyFans:Suscripción|Nudes:Galería|Sexting:Pulgares|Esposas:Llave|Lubricante:Patinaje|Gatillazo:Ascensor|Chupetón:Bufanda|Preliminares:Tráiler|Sexo en el coche:Vaho|Intercambio de parejas:Cromos|Fetiche de pies:Playa|Vibrador:Pilas|Eyaculación precoz:Semáforo|Marcha atrás:Aparcamiento|Pastilla del día después:Farmacia|Striptease:Cebolla|Sexo de reconciliación:Tormenta|Masturbación:Pestillo|Tanga:Hilo|Que te pillen tus padres:Puerta|Juguete anal:Tapón|Orgía:Bufé'};
 const OWN='Mis palabras',KEY='impostor-v1',app=document.getElementById('app');
-let s={view:'setup',names:['Lucía','Mateo','Carmen','Hugo','Sofía'],pts:[0,0,0,0,0],ids:[0,1,2,3,4],nid:5,imps:1,cats:['Comida','Lugares','Animales','Objetos'],hint:true,mins:5,own:'',used:[],r:null};
+let s={view:'setup',names:['Lucía','Mateo','Carmen','Hugo','Sofía'],pts:[0,0,0,0,0],ids:[0,1,2,3,4],nid:5,imps:1,cats:Object.keys(PACKS),hint:true,mins:5,own:'',used:[],r:null};
 let maskAt=1;
 const rnd=n=>Math.floor(Math.random()*n);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -85,10 +84,10 @@ setup(){
  <div class="people">${s.names.map((n,i)=>`<div class="p" data-i="${i}">${face(s.ids[i],i===maskAt)}<input id="n${s.ids[i]}" data-n="${i}" value="${esc(n)}" maxlength="16" placeholder="Jugador ${i+1}" aria-label="Nombre del jugador ${i+1}" autocomplete="off">${s.names.length>3?`<button class="x" data-a="del" data-v="${i}" aria-label="Quitar a ${esc(name(i))}">×</button>`:''}</div>`).join('')}${s.names.length<16?'<button class="add" data-a="add">Añadir jugador</button>':''}</div>
  <button class="go" data-a="start">Repartir palabras</button><p class="err" id="err" role="alert"></p>
  <div class="cfg">
- <section class="wide"><h2>Palabras</h2><div class="row">${[...Object.keys(PACKS),OWN].map(c=>`<button data-a="cat" data-v="${c}" aria-pressed="${s.cats.includes(c)}">${c}</button>`).join('')}</div>${s.cats.includes(OWN)?`<label for="own">Escribe las tuyas, separadas por comas</label><textarea id="own" placeholder="El jefe, la abuela, aquel viaje a Cádiz">${esc(s.own)}</textarea>`:''}</section>
+ <section class="wide"><h2>Palabras</h2><div class="row">${[...Object.keys(PACKS),OWN].map(c=>`<button data-a="cat" data-v="${c}" aria-pressed="${s.cats.includes(c)}">${c}</button>`).join('')}</div>${s.cats.includes(OWN)?`<label for="own">Escribe las tuyas, separadas por comas. Con dos puntos añades la pista del impostor</label><textarea id="own" placeholder="El jefe: corbata, Viaje a Cádiz: viento">${esc(s.own)}</textarea>`:''}</section>
  <section><h2>Impostores</h2>${opts('imps',Array.from({length:Math.min(4,maxI())},(_,i)=>[i+1,i+1]),s.imps)}</section>
  <section><h2>Tiempo de debate</h2>${opts('mins',[[0,'Sin límite'],[3,'3 min'],[5,'5 min'],[8,'8 min']],s.mins)}</section>
- <section><h2>Ayuda al impostor</h2>${opts('hint',[[true,'Ve la categoría'],[false,'Nada']],s.hint)}</section>
+ <section><h2>Ayuda al impostor</h2>${opts('hint',[[true,'Pista lejana'],[false,'Sin pista']],s.hint)}</section>
  ${s.pts.some(Boolean)?`<section><h2>Puntos</h2>${score()}<button data-a="zero">Poner a cero</button></section>`:''}
  </div>`},
 deal(){const r=s.r,i=r.at,last=i===s.names.length-1;
@@ -107,18 +106,18 @@ function draw(focus){app.innerHTML=V[s.view]();if(s.view==='deal')card(false);ti
 const go=v=>{s.view=v;draw(true)};
 let shown=false;
 function card(on){const c=document.getElementById('card');if(!c)return;shown=on;c.classList.toggle('on',on);const r=s.r,me=r.imp.includes(r.at);
- c.innerHTML=!on?bigMask+'<span class="big">Mantén pulsado</span><span>Suelta para tapar</span>':me?`<span>Eres</span><span class="big">El impostor</span><span>${s.hint?'Categoría: '+esc(r.cat):'Disimula y escucha bien'}</span>`:`<span>La palabra es</span><span class="big">${esc(r.word)}</span><span>${esc(r.cat)}</span>`;
+ c.innerHTML=!on?bigMask+'<span class="big">Mantén pulsado</span><span>Suelta para tapar</span>':me?`<span>Eres</span><span class="big">El impostor</span><span>${s.hint&&r.clue?'Tu pista: <b>'+esc(r.clue)+'</b>':'Disimula y escucha bien'}</span>`:`<span>La palabra es</span><span class="big">${esc(r.word)}</span>`;
  if(on&&!r.seen){r.seen=true;document.getElementById('next').disabled=false}}
 const left=()=>s.r.end?Math.max(0,s.r.end-Date.now()):s.r.left;
 function tick(){const c=document.getElementById('clock');if(!c)return;const t=Math.ceil(left()/1000);c.textContent=t?Math.floor(t/60)+':'+String(t%60).padStart(2,'0'):'¡Ya!'}
 function start(){
- let pool=s.cats.flatMap(c=>(c===OWN?ownWords():PACKS[c].split(',')).map(w=>[c,w]));
+ let pool=s.cats.flatMap(c=>(c===OWN?ownWords():PACKS[c].split('|')).map(w=>w.split(':').map(x=>x.trim()))).filter(p=>p[0]);
  if(!pool.length){document.getElementById('err').textContent=s.cats.includes(OWN)?'Escribe alguna palabra tuya o elige otra categoría.':'Elige al menos una categoría de palabras.';return}
- let fresh=pool.filter(([,w])=>!s.used.includes(w));
- if(!fresh.length){const ws=pool.map(p=>p[1]);s.used=s.used.filter(w=>!ws.includes(w));fresh=pool}
- const [cat,word]=fresh[rnd(fresh.length)];s.used.push(word);
+ let fresh=pool.filter(([w])=>!s.used.includes(w));
+ if(!fresh.length){const ws=pool.map(p=>p[0]);s.used=s.used.filter(w=>!ws.includes(w));fresh=pool}
+ const [word,clue='']=fresh[rnd(fresh.length)];s.used.push(word);
  const bag=s.names.map((_,i)=>i),imp=[];while(imp.length<s.imps)imp.push(bag.splice(rnd(bag.length),1)[0]);
- s.r={cat,word,imp,at:0,seen:false,first:rnd(s.names.length),acc:[],left:s.mins*6e4,end:0};go('deal')}
+ s.r={word,clue,imp,at:0,seen:false,first:rnd(s.names.length),acc:[],left:s.mins*6e4,end:0};go('deal')}
 const A={
  add(){s.names.push('');s.pts.push(0);s.ids.push(s.nid++);draw();document.getElementById('n'+(s.nid-1)).focus()},
  del(v){for(const k of ['names','pts','ids'])s[k].splice(+v,1);s.imps=Math.min(s.imps,maxI());maskAt=0;draw()},
@@ -146,7 +145,7 @@ app.addEventListener('keyup',e=>{if(shown){e.preventDefault();card(false)}});
 app.addEventListener('focusout',e=>{if(e.target.id==='card'&&shown)card(false)});
 setInterval(tick,250);
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(s.view!=='setup')return;app.querySelector('.m')?.remove();maskAt=(maskAt+1+rnd(s.names.length-1))%s.names.length;app.querySelector(`.p[data-i="${maskAt}"] svg`)?.insertAdjacentHTML('beforeend',MASK)},1800);
-const boot=d=>{try{Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch{}if(d?.s)s=d.s;draw()};
+const boot=d=>{try{Object.assign(s,JSON.parse(localStorage.getItem(KEY))||{})}catch{}if(d?.s)s=d.s;s.cats=s.cats.filter(c=>c===OWN||PACKS[c]);if(!s.cats.length)s.cats=Object.keys(PACKS);draw()};
 const hot=window.claude?.hot;hot?.snapshot(()=>({s}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
